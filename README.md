@@ -102,13 +102,33 @@ This will automatically pull resources from the remote repository, avoiding rebu
 
 #### Storage Configuration (`storage`)
 
-- `provider`: Storage provider (`s3` | `github`)
+- `provider`: Storage provider (`s3` | `github` | `http`)
 - `bucket`: S3 bucket name
 - `region`: S3 region
 - `endpoint`: S3 endpoint (optional)
 - `prefix`: File prefix
 - `customDomain`: Custom domain
 - `excludeRegex`: Regular expression to exclude files (optional)
+
+#### HTTP Storage Provider Configuration (`http`)
+
+- `baseUrl`: Base URL of the HTTP server
+
+```json
+{
+  "storage": {
+    "provider": "http",
+    "baseUrl": "http://127.0.0.1:8000",
+    "prefix": "",
+    "downloadConcurrency": 16,
+    "maxAttempts": 3,
+    "requestTimeoutMs": 20000,
+    "idleTimeoutMs": 10000,
+    "totalTimeoutMs": 60000
+  }
+}
+```
+
 
 #### Build Options (`options`)
 

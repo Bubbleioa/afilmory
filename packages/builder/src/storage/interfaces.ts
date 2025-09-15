@@ -101,4 +101,19 @@ export type LocalConfig = {
   maxFileLimit?: number
 }
 
-export type StorageConfig = S3Config | GitHubConfig | LocalConfig
+export type HttpConfig = {
+  provider: 'http'
+  baseUrl: string
+  prefix?: string
+  excludeRegex?: string
+  maxFileLimit?: number
+  // Network tuning (optional)
+  requestTimeoutMs?: number
+  idleTimeoutMs?: number
+  totalTimeoutMs?: number
+  maxAttempts?: number
+  // Download concurrency limiter within a single process/worker
+  downloadConcurrency?: number
+}
+
+export type StorageConfig = S3Config | GitHubConfig | LocalConfig | HttpConfig

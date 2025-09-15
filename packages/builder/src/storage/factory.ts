@@ -1,5 +1,6 @@
 import type { StorageConfig, StorageProvider } from './interfaces'
 import { GitHubStorageProvider } from './providers/github-provider.js'
+import { HttpStorageProvider } from './providers/http-provider.js'
 import { LocalStorageProvider } from './providers/local-provider.js'
 import { S3StorageProvider } from './providers/s3-provider.js'
 
@@ -19,6 +20,9 @@ export class StorageFactory {
       }
       case 'local': {
         return new LocalStorageProvider(config)
+      }
+      case 'http': {
+        return new HttpStorageProvider(config)
       }
     }
   }
