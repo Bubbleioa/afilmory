@@ -129,6 +129,10 @@ This will automatically pull resources from the remote repository, avoiding rebu
 }
 ```
 
+```shell
+python3 -c "from http.server import HTTPServer, SimpleHTTPRequestHandler as SHTH; import os; c = type('CORSRequestHandler', (SHTH,), {'end_headers': lambda self: [self.send_header('Access-Control-Allow-Origin', '*'), self.send_header('Access-Control-Allow-Methods', 'GET'), self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate'), SHTH.end_headers(self)], 'do_GET': lambda self: [self.send_response(200), self.send_header('Content-type', 'text/html'), self.end_headers(), self.wfile.write(b'<html><body><h1>Directory Listing</h1><table>'), [self.wfile.write(f'<tr><td><a href=\"{f}\">{f}</a></td><td>{os.path.getsize(f)} bytes</td></tr>'.encode()) for f in os.listdir('.') if os.path.isfile(f)], self.wfile.write(b'</table></body></html>')] if self.path == '/' else SHTH.do_GET(self)}); HTTPServer(('localhost', 8000), c).serve_forever()"
+```
+
 
 #### Build Options (`options`)
 

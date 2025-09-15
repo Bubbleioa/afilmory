@@ -31,12 +31,15 @@ export interface HttpConfig {
 function parseHtmlDirectoryListing(html: string): StorageObject[] {
   const files: StorageObject[] = []
 
-  // 使用正则表达式提取文件链接
-  const linkRegex = /<li><a href="([^"]+)">[^<]+<\/a><\/li>/g
+  // 使用正则表达式提取表格行中的文件信息
+  const rowRegex =
+    /<tr><td><a href="[^"]+">([^<]+)<\/a><\/td><td>(\d+) bytes<\/td><\/tr>/g
   let match
 
-  while ((match = linkRegex.exec(html)) !== null) {
+  while ((match = rowRegex.exec(html)) !== null) {
     const filename = match[1]
+    const sizeStr = match[2]
+    const size = Number.parseInt(sizeStr, 10)
 
     // 跳过隐藏文件和目录
     if (filename.startsWith('.') || filename.endsWith('/')) {
@@ -48,8 +51,8 @@ function parseHtmlDirectoryListing(html: string): StorageObject[] {
     if (SUPPORTED_FORMATS.has(ext)) {
       files.push({
         key: filename,
-        // HTML 目录列表不提供文件大小和修改时间，我们将使用默认值
-        size: 0,
+        // 从 HTML 目录列表中提取文件大小
+        size,
         lastModified: new Date(),
         etag: undefined,
       })
